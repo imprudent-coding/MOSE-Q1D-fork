@@ -1,0 +1,56 @@
+name: Authors
+
+on:
+  push:
+    branches-ignore:
+      # AUTHORS.md reaches main through a pull request, having already been
+      # regenerated and committed on the contributor's branch.
+      - main
+      - 'gh-readonly-queue/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  authors:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # generate-authors.py reads the whole history via `git shortlog --all`.
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+          # A push made with GITHUB_TOKEN does not start any workflow run. If CTest
+          # is made a required check, add a token with Contents: write as the
+          # AUTHORS_TOKEN secret.
+          token: ${{ secrets.AUTHORS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Install Python dependencies
+        run: pip install pyyaml
+
+      - name: Generate AUTHORS.md
+        run: python scripts/generate-authors.py
+
+      - name: Commit AUTHORS.md if it changed
+        run: |
+          if git diff --quiet -- AUTHORS.md; then
+            echo "AUTHORS.md is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AUTHORS.md
+          git commit -m "chore: update AUTHORS.md"
+
+          # Rebase in case the contributor pushed again while this job ran.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

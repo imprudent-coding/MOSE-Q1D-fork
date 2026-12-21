@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MOSE-Q1D: a quasi-one-dimensional solver for compressible reacting flows"
+abstract: >-
+  An open-source solver of the quasi-one-dimensional Euler equations for
+  multi-species, frozen, finite-rate or equilibrium gas mixtures on multi-block
+  domains, written in modern Fortran. A finite-volume scheme with MUSCL
+  reconstruction, a family of Riemann solvers and explicit Runge-Kutta steps,
+  time-accurate or with local time stepping for steady runs. It shares the case
+  format, the structure and the libraries of MOSE, and runs in parallel with
+  OpenMP.
+type: software
+version: 1.0.0
+date-released: 2026-12-21
+authors:
+  - family-names: Grossi
+    given-names: Marco
+    affiliation: Sapienza University of Rome
+    orcid: https://orcid.org/0000-0002-8487-1932
+  - family-names: Falco
+    given-names: Alex
+    affiliation: Sapienza University of Rome
+  - family-names: Montanari
+    given-names: Alessandro
+    affiliation: Sapienza University of Rome
+  - family-names: Zolla
+    given-names: Paolo
+    affiliation: Sapienza University of Rome
+contact:
+  - family-names: Grossi
+    given-names: Marco
+license: GPL-3.0-only
+repository-code: https://github.com/MarcoGrossi92/MOSE-Q1D
+keywords:
+  - computational fluid dynamics
+  - compressible flow
+  - quasi-one-dimensional flow
+  - finite-rate chemistry
+  - nozzle flow
+  - Fortran

@@ -1,0 +1,9 @@
+# Canonical Git author identities for log shortlog/blame.
+# Format: Canonical Name <canonical@email> [Alias Name] <alias@email>
+
+Marco Grossi <marcogrossi@live.it> <50102629+MarcoGrossi92@users.noreply.github.com>
+Marco Grossi <marcogrossi@live.it> MarcoGrossi92 <marcogrossi@live.it>
+Alex Falco <alex.falco@uniroma1.it> AlexFalco5 <alex.falco@uniroma1.it>
+Alex Falco <alex.falco@uniroma1.it> <188047451+AlexFalco5@users.noreply.github.com>
+Alessandro Montanari <alessandro.montanari@uniroma1.it> <131356234+Alemontanari97@users.noreply.github.com>
+Paolo Zolla <paolomaria.zolla@uniroma1.it> Paolo <paolomaria.zolla@uniroma1.it>
