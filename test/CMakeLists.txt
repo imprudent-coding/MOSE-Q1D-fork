@@ -47,7 +47,7 @@ mose_q1d_test(BoundaryConditions SCRIPT checks/boundary_conditions.py KIND exact
 mose_q1d_test(Chemistry.Reactor SCRIPT checks/chemistry.py KIND invariant LABELS physics light
     DESC "Finite-rate chemistry of a closed duct reaches the equilibrium state")
 mose_q1d_test(Implementation.ManySpecies SCRIPT checks/many_species.py KIND exact LABELS implementation light
-    DESC "An inlet with the mass fractions of 100 species fills the duct with its composition")
+    DESC "An inlet with the mass fractions of 249 species fills the duct with its composition")
 mose_q1d_test(Implementation.Restart SCRIPT checks/restart.py KIND identity LABELS implementation medium
     DESC "A restarted run gives the bytes of the uninterrupted one")
 mose_q1d_test(Implementation.OpenMP SCRIPT checks/openmp.py KIND identity LABELS implementation medium PROCESSORS 4

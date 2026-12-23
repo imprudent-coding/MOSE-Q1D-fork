@@ -1,4 +1,4 @@
-"""An inlet with the mass fractions of 100 species: its property line in bc.txt and the list of the output variables are
+"""An inlet with the mass fractions of 249 species: its property line in bc.txt and the list of the output variables are
 longer than 1024 characters. The species have the properties of air, so that the flow stays uniform while the gas of
 the inlet replaces the one of the duct."""
 import sys
@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common" / "python"))
 from mose_q1d_test import GAMMA, R_AIR, RU, case, check, finish, require, run, solution, write_bc, write_ini, Block  # noqa: E402
 
-NS, N = 100, 10
+NS, N = 249, 10
 T, P, U = 300.0, 1.0e5, 100.0
 CP = GAMMA * R_AIR / (GAMMA - 1)
 
