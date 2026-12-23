@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Mixtures with many species: a line of `bc.txt` and the list of the output variables were cut at 1024 characters, so
+  that an inlet with the mass fractions of about 50 species or more could not be read. The limit is now 32768, and a
+  longer line of `bc.txt` stops the run with a message that names it.
+
 ## [1.0.0] - 2026-12-21
 
 First release: the quasi-one-dimensional solver of the family of MOSE, with its case format, source structure and

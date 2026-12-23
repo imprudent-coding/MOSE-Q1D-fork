@@ -22,7 +22,7 @@ module MOSE_Q1D_IO_Solution
     real(R8) :: time = 0._R8, last_output_time = 0._R8, res_reference = 0._R8
   end type restart_t
 
-  character(len=1024) :: output_varnames = ''
+  character(len=hlen) :: output_varnames = ''
   integer :: output_nvar = 0
   logical :: write_thermo = .false.
 

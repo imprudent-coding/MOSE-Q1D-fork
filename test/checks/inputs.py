@@ -30,6 +30,8 @@ attempt("unknown boundary type", "boundary condition type not available", ends=[
 attempt("transverse inlet", "no transverse velocity",
         ends=[((401, "300, 2e5, 0.5, normal, 1.0, 1.0"), (400, None))])
 attempt("relaxation out of range", "rel must be between 0 and 1", ends=[((400, None), (406, "1e5, 2.0"))])
+attempt("line too long", "line is longer than", ends=[((401, "300, 2e5, normal, normal, 1.0, 1.0" + " " * 40000 + "0"),
+                                                       (400, None))])
 attempt("unknown probe variable", "unknown variable", extra={"Probes": {"probe1": "a"}, "a_": {"variables": "q"}})
 attempt("no boundary file", "bc.txt is missing", remove="INPUT/bc.txt")
 attempt("no initial condition", "does not exist", remove="INPUT/ic.tec")

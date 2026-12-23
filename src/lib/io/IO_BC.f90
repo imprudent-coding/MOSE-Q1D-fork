@@ -73,18 +73,20 @@ contains
   end subroutine Read_BCfile
 
 
-  !> Next line that is not blank
+  !> Next line that is not blank. A line that does not fit is an error: it would lose its last values
   subroutine Next_Line ( line, present )
+    use ir_precision, only: str
     implicit none
     character(len=*), intent(out) :: line
     logical, intent(out) :: present
-    integer :: ios
+    integer :: ios, length
 
     present = .false.
     do
-      read(unit_bc, '(A)', iostat=ios) line
-      if (ios /= 0) return
+      read(unit_bc, '(A)', advance='no', size=length, iostat=ios) line
+      if (ios /= 0 .and. .not. is_iostat_eor(ios) .and. length == 0) return
       nline = nline + 1
+      if (ios == 0) call Error('the line is longer than '//trim(str(.true.,len(line)))//' characters')   ! no end of record met
       if (len_trim(line) > 0) exit
     end do
     present = .true.

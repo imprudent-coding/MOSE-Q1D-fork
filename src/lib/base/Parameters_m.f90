@@ -2,7 +2,7 @@ module MOSE_Q1D_Parameters_m
 
   implicit none
 
-  integer, parameter  :: hlen=1024
+  integer, parameter  :: hlen=32768   !< lines and name lists with an entry per species
   integer, parameter  :: llen=256
   integer, parameter  :: clen=16
   character(len=clen) :: codename = 'MOSE-Q1D'
